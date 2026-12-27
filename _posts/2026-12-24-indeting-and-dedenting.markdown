@@ -33,11 +33,11 @@ I want the CUA common way to indent and dedent: `TAB` indents the selection with
 
 (defun clyfe/keyboard-unindent (&optional arg)
   (interactive)
-  (newbie-codium/keyboard-indent (* -1 (or arg 1))))
+  (clyfe/keyboard-indent (* -1 (or arg 1))))
 
 (map! :map prog-mode-map
-      "<tab>" 'newbie-codium/keyboard-indent
-      "<backtab>" 'newbie-codium/keyboard-unindent)
+      "<tab>" 'clyfe/keyboard-indent
+      "<backtab>" 'clyfe/keyboard-unindent)
 ```
 
 Sometimes other modes keymaps may redefine tab or backtab, so you may need to configure further, for example:
