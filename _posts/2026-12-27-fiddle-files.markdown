@@ -17,7 +17,7 @@ What goes in a fiddle file? I usually pair it with a normal Clojure file by star
 
 ```clojure
 (require 'my.ns.pair :reload)
-(in-ns 'my.core)
+(in-ns 'my.ns.pair)
 
 ;; Here goes my fiddle code
 ```
