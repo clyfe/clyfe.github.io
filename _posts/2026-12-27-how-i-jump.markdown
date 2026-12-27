@@ -1,0 +1,41 @@
+---
+title:  "How I jump in Emacs"
+description: My better-jumper configuration in Emacs
+date:   2026-12-27 10:00:00 +0200
+categories: emacs
+tags: emacs
+---
+If you have to read a lot of code to get familiar with a project you will do a lot of "jump to definition" (`M-.`) and then move across a call stack (with `M-<left>` and `M-<right>`). Here's my config based on [better jumper](https://elpa.nongnu.org/nongnu/better-jumper.html):
+
+```elisp
+(require 'better-jumper)
+
+(defun clyfe/better-jumper-set-jump (&optional pos)
+  "Like `better-jumper-set-jump' but does not `push-mark'."
+  (unless (or
+           better-jumper--jumping
+           (better-jumper--ignore-persp-change))
+    ;; clear out intermediary jumps when a new one is set
+    (let* ((struct (better-jumper--get-struct))
+           (jump-list (better-jumper--get-struct-jump-list struct))
+           (idx (better-jumper-jump-list-struct-idx struct)))
+      (when (eq better-jumper-add-jump-behavior 'replace)
+        (cl-loop repeat idx
+                 do (ring-remove jump-list 0)))
+      (setf (better-jumper-jump-list-struct-idx struct) -1))
+    (save-excursion
+      (when pos
+        (goto-char pos))
+      (better-jumper--push))))
+
+(defun clyfe/better-jumper-advice (&rest _args)
+  (clyfe/better-jumper-set-jump))
+
+(advice-add 'push-mark :after #'clyfe/better-jumper-advice)
+(advice-add 'switch-to-buffer :after #'clyfe/better-jumper-advice)
+(advice-add 'find-file :after #'clyfe/better-jumper-advice)
+(advice-add '+lookup/definition :after #'clyfe/better-jumper-advice)
+
+(map! "M-<left>" 'better-jumper-jump-backward
+      "M-<right>" 'better-jumper-jump-forward)
+```
