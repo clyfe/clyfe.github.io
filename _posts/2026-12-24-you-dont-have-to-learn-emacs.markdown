@@ -126,8 +126,9 @@ By default in Emacs to open a file one types `C-x C-f`, and to save it `C-x C-s`
       "C-w" 'kill-current-buffer
       "C-r" 'projectile-switch-project)
 
-(when (modulep! :ui tabs)
-  (map! "C-n" 'centaur-tabs--create-new-empty-buffer))
+(if (modulep! :ui tabs)
+    (map! "C-n" 'centaur-tabs--create-new-empty-buffer)
+  (map! "C-n" '+default/new-buffer))
 ```
 
 #### Reopen closed file
